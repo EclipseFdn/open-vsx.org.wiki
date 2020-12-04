@@ -6,6 +6,8 @@ The Eclipse Foundation requires all extension publishers to sign the [Publisher 
  * The publisher's personal access tokens are marked as inactive in the open-vsx.org database.
  * All extension versions published by the requesting publisher are marked as inactive. Inactive versions are neither accessible from the user interface nor through the API or CLI. If all versions of an extension are inactive, the whole extension is marked inactive and it becomes inaccessible.
 
+Publishers who express the wish to revoke the Publisher Agreement can be pointed to this page to understand the consequences.
+
 ### Signing a New Agreement
 
 Publishers who revoked their agreements may choose to sign the Publisher Agreement again. When that happens, the previously inactivated extension versions are reactivated so they become accessible again. However, it is not possible to reactivate the personal access tokens, so the publisher will need to create new tokens in order to publish.
