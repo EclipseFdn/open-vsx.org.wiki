@@ -1,5 +1,9 @@
 The general concept of namespaces is described in the [openvsx wiki](https://github.com/eclipse/openvsx/wiki/Namespace-Access). This page provides guidelines for handling namespace-related requests.
 
+### Issue Labels
+
+Namespace ownership requests are marked with `namespace`. After processing the request, we assign either the `granted` or the `denied` label (the latter should happen very rarely).
+
 ### Checking Ownership Requests
 
 We don't check the legitimacy of ownership requests. We regard the requirement to create a public issue to request ownership as sufficient, as it provides full transparency. Any information provided by the requesting user serves as a public record that can be disputed in case of conflict.
