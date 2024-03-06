@@ -8,7 +8,7 @@ Core implementation
 - React/TypeScript UI
 
 ## https://github.com/EclipseFdn/open-vsx.org
-Deployment specific detail for open-vsx.org deployment
+Deployment specific details for open-vsx.org deployment
 - [`application.yml`](https://github.com/EclipseFdn/open-vsx.org/blob/main/configuration/application.yml)
 - Eclipse Foundation specific UI
 - Publisher’s agreement
@@ -18,11 +18,11 @@ Scripts and Github actions for publishing
 - [`extensions.json`](https://github.com/open-vsx/publish-extensions/blob/master/extensions.json) file for list of extensions to auto-publish
 - Github action for nightly auto-publishing
 - [log](https://github.com/open-vsx/publish-extensions/actions/runs/6414215619) of results
-- Github action for publishing a specific extension
+- Other Github actions for publishing extensions
 
 # Publishing an Extension
 - One must first have signed the [Publisher Agreement](https://open-vsx.org/publisher-agreement-v1.0). 
-- Publisher agreement status visible in your [profile](https://open-vsx.org/user-settings/profile).
+- Publisher agreement status visible in one's [profile](https://open-vsx.org/user-settings/profile).
 ## Packaging
 - Create a `.vsix` file with the `vsce package` command
 - Minimal package includes `extension.js` and `package.json`
@@ -130,21 +130,23 @@ personal_access_token
 # Administration
 - Administration requests appear as [issues](https://github.com/EclipseFdn/open-vsx.org/issues).
 ## Namespace ownership
-- Ensure there is no a compelling reason a person should not be granted ownership.
-    - A random person requesting ownership of 'redhat' namespace.
-    - There is no current owner.
+- Ensure there is not a compelling reason a person should not be granted ownership, e.g. a random person requesting ownership of 'redhat' namespace.
+    - There is no current owner
     - There are no other contributors ('Openvsx', auto-publishing ID, is a special case)
+    - If there are existing contributors to the namespace, attempt to contact them by Github ID in the namespace ownership issue. 
 - If the namespace doesn't exist, create it.
 - Assign the user (by Github ID) as owner, by adding or by changing status from 'Contributor' to 'Owner'.
-- If extensions are being auto-published, alert the new owner
+- If extensions are already being auto-published in this namespace, alert the new owner
 ## Un-publishing extension versions
-- This is a slow process.
+- This is an intensive process.
 - If un-publishing a larger number of versions, authentication will time out. Keep a second browser tab open to continually refresh.
+- One may need to break up a large number of versions into smaller sets
 ## Renaming/merging namespaces
-- Background process that can take some time (exponential backoff/retry)
+- Background process that can take some time (exponential back off/retry)
+- Ensure all involved in the namespace are aware of the pending change
 ## Questions about licenses and potentially malicious extensions
-- Consult Visual Studio file
-- Check with Wayne
+- Consult license at https://marketplace.visualstudio.com/ and code repository (if available)
+- These are handled by Open VSX Program Manager working with license@eclipse-foundation.org
 ## Merging Auto-publish PRs
 - Committers on https://github.com/open-vsx/publish-extensions do this.
 
