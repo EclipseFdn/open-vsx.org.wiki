@@ -1,7 +1,15 @@
-Welcome to the Eclipse Open VSX Wiki! Read the following pages to get started.
+Welcome to the open-vsx.org wiki!
 
- * [Publishing extensions](https://github.com/EclipseFdn/open-vsx.org/wiki/Publishing-Extensions)
- * [Namespaces in Open VSX](https://github.com/EclipseFdn/open-vsx.org/wiki/Namespace-Access)
- * [Using Open VSX in VS Code](./Using-Open-VSX-in-VS-Code)
- * [Deploying Open VSX](./Deploying-Open-VSX)
- * [Registry API documentation](./Registry-API)
+## Administration
+The following pages provide guidelines on the administration of open-vsx.org:
+
+ * [Namespaces](./Guidelines-on-Namespaces)
+ * [Deleting extensions](./Guidelines-on-Deleting-Extensions)
+ * [Revoking publisher contributions](./Guidelines-on-Revoking-Publisher-Contributions)
+
+## Deployment Details
+The following provided details on the current deployment at open-vsx.org
+ * [Deployment Details](./Deployment-Details)
+
+## Program for Workgroup Funded Development
+ * [Workgroup Funded Development](./Program-for-Workgroup-Funded-Development)
