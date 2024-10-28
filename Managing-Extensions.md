@@ -22,6 +22,8 @@ An alternative to deleting an extension is to mark it as deprecated. You can opt
 
 To deprecate an extension, submit a pull request to [`extensions.json`](https://github.com/open-vsx/publish-extensions/blob/master/extension-control/extensions.json) in [openvsx/publish-extensions/extension-control](https://github.com/open-vsx/publish-extensions/tree/master/extension-control).
 
+Note, the `extensions.json` file of deprecated extensions is processed by a batch job that runs nightly. So, once your PR is merged, you should see your extension deprecated the next day.
+
 #### Renaming an Extension
 
 Currently, there is no explicit support to rename an extension. You will need to re-publish it under the new name. Reviews and download statistics will not transfer.
