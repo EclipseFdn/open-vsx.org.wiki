@@ -1,5 +1,5 @@
-# Deployment Details
-## https://github.com/eclipse/openvsx
+## Deployment Details
+### https://github.com/eclipse/openvsx
 Core implementation
 - Java/Spring server app
 - Postgres DB
@@ -7,34 +7,34 @@ Core implementation
 - Blob storage (Azure or Google Cloud)
 - React/TypeScript UI
 
-## https://github.com/EclipseFdn/open-vsx.org
+### https://github.com/EclipseFdn/open-vsx.org
 Deployment specific details for open-vsx.org deployment
 - [`application.yml`](https://github.com/EclipseFdn/open-vsx.org/blob/main/configuration/application.yml)
 - Eclipse Foundation specific UI
 - Publisher’s agreement
 
-## https://github.com/open-vsx/publish-extensions
+### https://github.com/open-vsx/publish-extensions
 Scripts and Github actions for publishing 
 - [`extensions.json`](https://github.com/open-vsx/publish-extensions/blob/master/extensions.json) file for list of extensions to auto-publish
 - Github action for nightly auto-publishing
 - [log](https://github.com/open-vsx/publish-extensions/actions/runs/6414215619) of results
 - Other Github actions for publishing extensions
 
-# Publishing an Extension
+## Publishing an Extension
 - One must first have signed the [Publisher Agreement](https://open-vsx.org/publisher-agreement-v1.0). 
 - Publisher agreement status visible in one's [profile](https://open-vsx.org/user-settings/profile).
-## Packaging
+### Packaging
 - Create a `.vsix` file with the `vsce package` command
 - Minimal package includes `extension.js` and `package.json`
-## Publishing
+### Publishing
 - Click ['Publish'](https://open-vsx.org/user-settings/extensions) and drag and drop `.vsix` file in the UI.
 - Use the `ovsx publish --p [personal access token]` command. Requires a personal access token one generates from [profile settings](https://open-vsx.org/user-settings/tokens).
 - Because file processing is asynchronous, extension will temporarily show as inactive until file processing completes, assuming no errors.
 
-# Deployment
-## Basic implementation architecture
+## Deployment
+### Basic implementation architecture
 [Documentation](https://github.com/eclipse/openvsx/wiki/Deploying-Open-VSX) on architecture of implementation and instructions for building and deploying.
-### Database tables - Core tables
+#### Database tables - Core tables
 ```
 user_data
 extension
@@ -47,23 +47,23 @@ namespace_social_links
 personal_access_token
 ```
 
-### Recurring Jobs
+#### Recurring Jobs
 - update-download-counts - hourly
 - MonthlyAdminStatistics - monthly
 - ElasticSearchUpdateIndex -  daily
 - DataMirror, if enabled - configurable
-### Background processes
+#### Background processes
 - File processing on publish
 - Namespace rename/merge
 - DB migration
 - Extension file removal
 - Generate/delete keypair for extension signing
 - Create/delete extension signature
-## Open-vsx.org Deployment
+### Open-vsx.org Deployment
 ![](deployment.png)
-#### Production: open-vsx.org
-#### Staging: staging.open-vsx.org (creds required for access)
-### Deployment details
+##### Production: open-vsx.org
+##### Staging: staging.open-vsx.org (creds required for access)
+#### Deployment details
 - Production Kube Cluster
    - 2 server pods (with up to 5 CPUs and 8 GB of RAM)
    - 3 elastic search pods (with up to 4 CPUs and 6 GB of RAM)
@@ -82,10 +82,10 @@ personal_access_token
    - 5MB
 - Azure Blob storage
    - 1.5TB
-### Monitoring and Alerting
+#### Monitoring and Alerting
 - Better Uptime
 
-# Deployment Process
+## Deployment Process
 1. SRE creates a pull request in the `eclipse/openvsx` repository.
 2. GitHub runs Eclipse Contributor Agreement action to check that the committer has signed the Eclipse Contributor Agreement.
 3. GitHub action runs unit tests and integration tests.
@@ -112,7 +112,7 @@ personal_access_token
 18. GitHub action kicks off Jenkins job to build the Docker image and deploy it to `production`.
 19. SRE monitors production for ~15 min to make sure the deployment succeeded and the server is stable.
 
-# Common Error Situations and Remedies
+## Common Error Situations and Remedies
 1. ElasticSearch unresponsive:
       1. Delete ElasticSearch pods.
       2. In server application.yml set `ovsx.elasticsearch.clear-on-start: true`.
@@ -127,28 +127,25 @@ personal_access_token
       1. Delete pod that is under load.
       2. Wait until new pod has started.
 
-# Administration
-- Administration requests appear as [issues](https://github.com/EclipseFdn/open-vsx.org/issues).
-## Namespace ownership
-- Ensure there is not a compelling reason a person should not be granted ownership, e.g. a random person requesting ownership of 'redhat' namespace.
-    - There is no current owner
-    - There are no other contributors ('Openvsx', auto-publishing ID, is a special case)
-    - If there are existing contributors to the namespace, attempt to contact them by Github ID in the namespace ownership issue. 
-- If the namespace doesn't exist, create it.
-- Assign the user (by Github ID) as owner, by adding or by changing status from 'Contributor' to 'Owner'.
-- If extensions are already being auto-published in this namespace, alert the new owner
-## Un-publishing extension versions
-- This is an intensive process.
-- If un-publishing a larger number of versions, authentication will time out. Keep a second browser tab open to continually refresh.
-- One may need to break up a large number of versions into smaller sets
-## Renaming/merging namespaces
-- Background process that can take some time (exponential back off/retry)
-- Ensure all involved in the namespace are aware of the pending change
-## Questions about licenses and potentially malicious extensions
-- Consult license at https://marketplace.visualstudio.com/ and code repository (if available)
-- These are handled by Open VSX Program Manager working with license@eclipse-foundation.org
-## Merging Auto-publish PRs
-- Committers on https://github.com/open-vsx/publish-extensions do this.
+## Status
 
+Site status and 90 day history are available at https://status.open-vsx.org/. These are a series of https://uptime.betterstack.com monitors. Site admins have access to an API for access to historical data.
+
+## Outages
+
+Outages show up on the status page and as an incident report at https://status.open-vsx.org/incidents.
+
+### Handling an Outage
+
+Once an outage is detected, an incident is created at https://status.open-vsx.org/incidents. The support acknowledges the incident on that page to indicate they are aware of the issue and are working it. If it's a lengthy outage, status reports may be appropriate.
+
+One the outage is resolved, the support team documents the cause and actions taken.
+
+### Planned Outages
+
+Planned outages are communicated with:
+* An entry at https://status.open-vsx.org/maintenance
+* A communication on the developer Slack channel and working group mailing list.
+* If appropriate, on the site banner.
 
 

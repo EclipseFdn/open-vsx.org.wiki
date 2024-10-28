@@ -1,10 +1,14 @@
 ## How to Publish an Extension
 
-This guide describes publishing to the public registry at [open-vsx.org](https://open-vsx.org/), which is now managed by the [Eclipse Foundation](https://www.eclipse.org/) ([see the announcement](https://blogs.eclipse.org/post/brian-king/open-vsx-registry-under-new-management)).
+This guide describes publishing to the public registry at [open-vsx.org](https://open-vsx.org/), which is managed by the [Eclipse Foundation](https://www.eclipse.org/).
 
 Similar steps may apply to registries that are hosted elsewhere, but make sure to pass the correct URL to the [`ovsx`](https://www.npmjs.com/package/ovsx) tool.
 
 If you are the author of the extension you wish to publish, proceed with the steps below. If you are not the author, we suggest you first reach out to the author with an issue in their GitHub repo to request that they publish their extension to [open-vsx.org](https://open-vsx.org/). We've drafted a [template](https://github.com/open-vsx/publish-extensions/blob/master/docs/external_contribution_request.md) with suggested content for the issue.
+
+If the extension is open source or otherwise permits redistribution, you can [request that it be auto-published](./Auto-Publishing-Extensions.md) as it is updated at the [Visual Studio Marketplace](https://marketplace.visualstudio.com/). 
+
+### Getting Started
 
 #### 1. Create an Eclipse account
 
@@ -20,7 +24,26 @@ If the Eclipse login process is successful, you will see a button labeled _Show 
 
 Note that the "Eclipse Contributor Agreement" (ECA) is a different agreement used to contribute code to Eclipse open-source projects.
 
-#### 3. Create an access token
+#### 3. Package
+
+Package your extension using the [vsce](https://www.npmjs.com/package/vsce) command. This will result in a `.vsix` file. Using other methods to compress and package files to produce a `.vsix` file is unreliable and is not supported. 
+
+#### 4. Upload
+
+Once you have a `.vsix` file, you use the 'Publish' link in the upper right and then 'Publish Extension' to select or drag and drop the `.vsix` file. 
+
+### 5. See the result
+
+Immediately after publishing, your extension will appear on your settings in a 'Deactivated' state. In this state it will also not be visible on the main page. 
+
+This is because processing of extensions is done asynchronously. Once processing of your extension completes and assuming no errors, it will show as active. Normally this takes 5 ot 10 seconds. It can take longer if your extension is large, has a lot of files, and/or the server is busy. 
+
+
+### Publishing with the `ovsx` Command
+
+Alternately, you can do this in one step using the [`ovsx`](https://www.npmjs.com/package/ovsx) command. 
+
+#### 1. Create an access token
 
 Navigate to the [open-vsx.org Access Tokens](https://open-vsx.org/user-settings/tokens) page (click on your avatar &rarr; _Settings_ &rarr; _Access Tokens_).
 
@@ -30,18 +53,18 @@ Click _Generate Token_ and copy the generated value to a safe place, e.g. an enc
 
 An access token can be used to publish as many extensions as you like, until it is deleted.
 
-#### 4. Create the namespace
+#### 2. Create the namespace
 
-The `publisher` field in your extension's package.json file defines the namespace in which the extension will be made available. You need to create the namespace in the registry before any extension can be published to it. This is done with the [`ovsx`](https://www.npmjs.com/package/ovsx) CLI tool. The easiest way to use it is through [npx](https://www.npmjs.com/package/npx), which makes sure you always use the latest version of the tool. Alternatively, install it globally with `npm i -g ovsx`.
+The `publisher` field in your extension's `package.json` file defines the namespace in which the extension will be made available. You need to create the namespace in the registry before any extension can be published to it. This is done with the [`ovsx`](https://www.npmjs.com/package/ovsx) CLI tool. The easiest way to use it is through [npx](https://www.npmjs.com/package/npx), which makes sure you always use the latest version of the tool. Alternatively, install it globally with `npm i -g ovsx`.
 
 Run the following command, replacing `<name>` with the value of your extension's `publisher` and replacing `<token>` with the previously generated access token value.
 ```
 npx ovsx create-namespace <name> -p <token>
 ```
 
-Creating a namespace does _not_ automatically assign you as verified owner. If you want the published extensions to be marked as _verified_, you can [claim ownership of the namespace](./Namespace-Access).
+Creating a namespace does _not_ automatically assign you as verified owner. If you want the published extensions to be marked as _verified_, you can [claim ownership of the namespace](./Managing-Namespaces).
 
-#### 5. Package and upload
+#### 3. Package and upload
 
 The publishing process involves the two steps package and upload. Both can be done with the same [`ovsx`](https://www.npmjs.com/package/ovsx) CLI tool that is used to create a namespace.
 
@@ -56,12 +79,6 @@ npx ovsx publish -p <token>
 ```
 
 The `ovsx` tool uses [vsce](https://www.npmjs.com/package/vsce) internally to package extensions, which runs the `vscode:prepublish` script defined in the package.json as part of that process. If the extension uses [Yarn](https://yarnpkg.com) to run scripts, add the argument `--yarn`.
-
-#### See the result
-
-If the `ovsx` tool reported that publishing was successful, you should find your extension on [open-vsx.org](https://open-vsx.org). Please check all metadata for correctness.
-
------
 
 ### GitHub Action
 

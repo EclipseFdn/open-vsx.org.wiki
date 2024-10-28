@@ -1,3 +1,7 @@
+## Guidelines on Revoking Publisher Contributions
+
+Requests to revoke a Publisher Agreement are submitted as issues to [github.com/EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues).
+
 ### Revoking the Publisher Agreement
 
 The Eclipse Foundation requires all extension publishers to sign the [Publisher Agreement](https://open-vsx.org/publisher-agreement-v1.0). When publishers request to revoke their agreements, they will no longer be able to publish extension, but this step also affects their previous contributions:
