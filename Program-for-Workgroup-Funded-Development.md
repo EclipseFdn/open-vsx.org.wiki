@@ -19,6 +19,7 @@ Total working group funds committed to date:
 | Year | Funding Effort |
 | ---- | -------------- |
 | 2024 | €50,000 |
+| 2025 | €45,000 |
 
 We are actively recruiting new members and sponsors to the working group so we are optimistic the program funding for 2024 will grow.
 
