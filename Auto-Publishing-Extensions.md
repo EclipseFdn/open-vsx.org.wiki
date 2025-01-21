@@ -6,7 +6,7 @@ If you are the author of the extension and you wish to have it auto-published, p
 
 #### Request an Extension be Auto-Published
 
-To request for an extension to be auto-published, simply submit a pull request to add it to [`extensions.json`](https://github.com/open-vsx/publish-extensions/blob/master/extensions.json) in the [open-vsx/publish-extensions](https://github.com/open-vsx/publish-extensions) repo. 
+To request for an extension to be auto-published, simply submit a pull request to add it to [`extensions.json`](https://github.com/open-vsx/publish-extensions/blob/master/extensions.json) in the [open-vsx/publish-extensions](https://github.com/open-vsx/publish-extensions) repo. For your pull request to be approved and merged, you must have first signed the [Eclipse Committer Agreement](https://www.eclipse.org/legal/eca/).
 
 If you are not the author, the extension must be offered under an open source license in order to be added to the auto-publish list.
 
