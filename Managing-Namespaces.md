@@ -1,36 +1,50 @@
-## Namespaces in Open VSX
+## Guidelines on Namespace Requests
 
-The [publisher](https://code.visualstudio.com/api/references/extension-manifest) field in the package.json of VS Code extensions defines a namespace in which the extension is published. The [VS Code Marketplace](https://marketplace.visualstudio.com/vscode) allows to create publishers and control who is allowed to publish.
+The general concept of namespaces is described in [Managing Namespaces](./Managing-Namespaces). This page provides guidelines for handling namespace-related requests, which are submitted as issues to [github.com/EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues).
 
-We take a similar approach in Open VSX. The main difference is that when you create a namespace, _you are not automatically the owner of that namespace_. You must claim ownership if you want your extensions to be displayed as _verified_ (see below).
+### Namespace Ownership
 
-When you [create a namespace](https://www.npmjs.com/package/ovsx#create-a-namespace), you are assigned as _contributor_ so you can publish extensions in that namespace. Initially the namespace has no owner, therefore it is regarded as _unverified_. As soon as a user (you or somebody else) is granted ownership, the state of the namespace switches to _verified_ and the owner obtains control on who is allowed to publish.
+#### Issue Labels
 
-An extension version is regarded as _verified_ if its namespace is verified and its publishing user is a member of the namespace. Every extension detail page on the Open VSX website displays the verified / unverified state along with the name of the publishing user. Verified extension versions are marked with a [shield icon](https://raw.githubusercontent.com/wiki/eclipse/openvsx/images/verified-small.svg), and unverified versions are marked with a warning icon ⚠️.
+Namespace ownership requests are marked with a namespace label. After processing the request, we assign either the `granted` or the `denied` label (the latter should happen very rarely).
 
-## How to Claim a Namespace
+#### Checking Namespace Ownership Requests
 
-Before a namespace can be associated with your user account, you need to log in to [open-vsx.org](https://open-vsx.org) and have signed the Publisher Agreement.
+We don't check the legitimacy of ownership requests. We regard the requirement to create a public issue to request ownership as sufficient, as it provides full transparency. Any information provided by the requesting user serves as a public record that can be disputed in case of conflict.
 
-Claiming ownership of a namespace is done publicly by creating an issue in [github.com/EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues/new/choose). By this the act of granting ownership is totally transparent, and you can simply comment on an existing issue in case you want to refute a previously granted ownership.
+Namespace ownership should not be granted to bots / service accounts, but only to accounts associated with real persons. They will have the opportunity to add more accounts to the namespace by themselves ([see below](#multiple-owners)).
 
-## How to Manage Namespace Members
+#### Processing Namespace Ownership Requests
 
-If you are an owner of a namespace, you are allowed to add other users to that namespace and to remove them again. This can be done in the [Namespaces](https://open-vsx.org/user-settings/namespaces) section of the settings page. There are two kinds of roles you can assign to namespace members:
+1. From the [Admin page](https://open-vsx.org/admin-dashboard), select the Namespaces option and enter the requested name.
+1. In most cases, the namespace will exist and will have the requester as a contributing member. In this case, make them an Owner. Add the `granted` label to the GitHub issue, tag the requester in a comment and close the issue.
+1. If the namespace does not yet exist, select the option to create it. Then attempt to add the requester as an Owner. If the owner appears in the typeahead prompt, add them as an Owner and proceed to close the GitHub issue as above.
+1. If the requester does not appear in the type ahead prompt, it means they have not yet signed a Publisher Agreement. Comment in the GitHub entry that they first need to sign the Publisher Agreement.
+1. In some cases, the namespace will already exist and have an Owner. In this case, add a comment in the GitHub issue tagging both the requester and the current Owner to see in the ensuing discussion if the current Owner is willing to relinquish ownership or agree to co-ownership. If so, make the requester the new Owner and mark the GitHub issue as above.
+1. If not, then use the `denied` label and close the GitHub issue.
 
- * _Owner_ &ndash; the same authority as you have
- * _Contributor_ &ndash; can publish extensions to that namespace, but cannot see or change namespace members
+#### Technical Prerequisites
 
-Service accounts (bots) should be added as contributors.
+The requesting users must have logged in to https://open-vsx.org at least once so we can find them in our database and they must have signed the [Publisher Agreement](https://open-vsx.org/publisher-agreement-v1.0).
 
-## The @open-vsx Account
+In most cases the namespace in question has already been created by the requesting user. If the namespace does not exist yet, the administrator can create it. If unsure whether the spelling of the namespace is correct, the administrator should clarify this in the issue.
 
-The [@open-vsx](https://github.com/open-vsx) service account is used to publish extensions which are not (yet) published by their original maintainers. The list of published extensions is managed in the [publish-extensions](https://github.com/open-vsx/publish-extensions) repository. Most extensions on this list are in unverified namespaces, and they are removed from the list when a maintainer claims ownership. However, in case a namespace owner does not continue publishing an extension that is relevant to the community, this extensions can be put back to the list, and [@open-vsx](https://github.com/open-vsx) will publish it _even if it is not a member of its namespace_. This is an exclusive privilege of the [@open-vsx](https://github.com/open-vsx) account, and of course it should be used sparingly. A better alternative might be to ask the namespace owner to [invite another person as contributor](#how-to-manage-namespace-members) so that person can take over publishing.
+Upper and lower case is irrelevant when searching extensions and namespaces. However, the namespace will appear in the UI exactly as it has been created.
 
-## Why is a Warning Shown?
+#### Previous Publishers
 
-A warning icon ⚠️ is shown for some extensions, along with a hint that the publishing user is not verified. There are multiple situations that can cause this warning.
+The administrator should check all extensions that have been already been published in the requested namespace (these are listed in the dashboard). If they have been published by other users (not requesting ownership), the respective extensions will be displayed with warning signs after ownership has been granted. Those warnings will disappear as soon as the new owner publishes new versions of the extensions. However, the owner has the right to request deletion of the previous versions. Preferably this should happen after publishing new versions in order to avoid breaking downstream users, since deleting all current versions would mean deleting the whole extension.
 
- * A user created the namespace and published the extension, but did not [claim ownership](#how-to-claim-a-namespace) of the namespace.
- * A user published the extension, but is no longer a member of the namespace (they were removed by an owner).
- * The extension was published by [the privileged @open-vsx account](#the-open-vsx-account) although the namespace was owned by someone else.
+The authority to publish new extension versions in the requested namespace is exclusive to the new owner. However, there is an exception with the [@open-vsx](https://github.com/open-vsx), which publishes extensions from a JSON list. If an extension in the requested namespace is being published from that account, an issue should be created in the [publish-extensions](https://github.com/open-vsx/publish-extensions) repository requesting to remove the extension from the list.
+
+#### Multiple Owners
+
+It is OK for multiple users to request ownership of a namespace together. However, they can administrate the namespace [in their settings page](https://open-vsx.org/user-settings/namespaces) and add or remove members as they wish. Members can be either _owners_ with full administration access or _contributors_ with publishing access.
+
+## Renaming Namespaces
+
+Requests to rename a namespace will come in as issues to [github.com/EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues). An admin submits to rename a namespace (and optionally merge it with another) through the admin panel. These requests are processed asynchronously. If there are dependencies on any of the extensions in the namespace, the rename will fail.  
+
+## Deleting Namespaces
+
+Requests to delete a namespace will come in as issues to [github.com/EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues). Currently, there is no explicit support to delete a namespace. Once there are no extensions in the namespace, an admin can accomplish a delete by 'renaming' the namespace to an existing namespace and marking the converge option.
