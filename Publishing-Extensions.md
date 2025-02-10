@@ -57,7 +57,7 @@ An access token can be used to publish as many extensions as you like, until it 
 
 The `publisher` field in your extension's `package.json` file defines the namespace in which the extension will be made available. You need to create the namespace in the registry before any extension can be published to it. This is done with the [`ovsx`](https://www.npmjs.com/package/ovsx) CLI tool. The easiest way to use it is through [npx](https://www.npmjs.com/package/npx), which makes sure you always use the latest version of the tool. Alternatively, install it globally with `npm i -g ovsx`.
 
-Run the following command, replacing `<name>` with the value of your extension's `publisher` and replacing `<token>` with the previously generated access token value.
+Run the following command, replacing `<name>` with the value of your extension's `publisher` and replacing `<token>` with the previously generated access token value. Valid namespace names can only contain letters, numbers, and '-', '+', '$' and '~'. This is [defined](https://github.com/eclipse/openvsx/blob/master/server/src/main/java/org/eclipse/openvsx/ExtensionValidator.java#L42) in the server implementation.
 ```
 npx ovsx create-namespace <name> -p <token>
 ```
