@@ -1,6 +1,6 @@
 ## Guidelines on Namespace Requests
 
-The general concept of namespaces is described in [Managing Namespaces](./Managing-Namespaces). This page provides guidelines for handling namespace-related requests, which are submitted as issues to [github.com/EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues).
+This page provides guidelines for handling namespace-related requests, which are submitted as issues to [github.com/EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues).
 
 ### Namespace Ownership
 
