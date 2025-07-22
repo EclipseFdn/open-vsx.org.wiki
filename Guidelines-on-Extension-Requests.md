@@ -14,4 +14,4 @@ Extensions can depend on each other in two ways: via `extensionDependencies` and
 
 ### Questions about licenses and potentially malicious extensions
 - Consult license at https://marketplace.visualstudio.com/ and code repository (if available)
-- These are handled by Open VSX Program Manager working with license@eclipse-foundation.org
+- These are handled by Open VSX Program Manager working with marketplace@eclipse-foundation.org
