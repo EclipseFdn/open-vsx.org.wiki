@@ -4,15 +4,13 @@ The Eclipse Foundation, through the Open VSX Working Group, has funds available 
 ## Background
 At the Eclipse Foundation, open source projects progress using developers who are employed by members, self-employed or volunteers. The Open VSX working group was formed to ensure the continued availability and longevity of the Open VSX Registry.
 
-Since it was formed in May of 2023 the working group has been sponsoring the deployment, hosting, administration and maintenance of the Open VSX Registry. Indeed, one of the main reasons for forming an industry collaboration in support of the Open VSX Registry was to ensure the infrastructure and engineering resources were in place in order to make regular updates, diagnose problems, remediate vulnerabilities and make enhancements. In its role, the working group can recommend to the Eclipse Foundation contracting for specific implementation work on the open source project and/or the deployment and publishing projects.
+Since it was formed in May of 2023 the working group has been sponsoring the deployment, hosting, administration and maintenance of the Open VSX Registry. Indeed, one of the main reasons for forming an industry collaboration in support of the Open VSX Registry was to ensure the infrastructure and engineering resources were in place in order to make regular updates, diagnose problems, remediate vulnerabilities and make enhancements. 
 
 ## Guiding Principles
 - Adhere to the principles of transparency and openness.
 - Complement the existing community development efforts.
 - Encourage a “multiplying effect” where community participation is amplified by this funding program’s undertakings. 
 - Ensure the work fits within the overall working group program plan and budget.
-
-We follow the [Guidelines for Management of Working Group Funded Development Efforts and Initiatives](https://www.eclipse.org/org/workinggroups/wgfi_program.php).
 
 ## Follow Our Progress
 The Eclipse Foundation manages the process for contracting development work for the Open VSX Registry with GitHub issue labels in https://github.com/EclipseFdn/open-vsx.org. 
