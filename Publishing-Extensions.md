@@ -26,7 +26,7 @@ Note that the "Eclipse Contributor Agreement" (ECA) is a different agreement use
 
 #### 3. Package
 
-Package your extension using the [vsce](https://www.npmjs.com/package/vsce) command. This will result in a `.vsix` file. Using other methods to compress and package files to produce a `.vsix` file is unreliable and is not supported. 
+Package your extension using the [vsce](https://www.npmjs.com/package/@vscode/vsce) command. This will result in a `.vsix` file. Using other methods to compress and package files to produce a `.vsix` file is unreliable and is not supported. 
 
 #### 4. Upload
 
