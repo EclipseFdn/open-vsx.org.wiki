@@ -2,9 +2,11 @@
 
 #### Deleting an Extension
 
-The service offered at https://open-vsx.org is used by developers around the world to support their daily work. Deleting an extension may break the workflows of several developers.
+The Open VSX service offered at https://open-vsx.org is used by developers around the world to support their daily work. Deleting an extension may break the workflows of other developers. You may want to consider deprecating your extension first for a period of time before deleting it.
 
-To delete one or more extension versions, create an issue in [EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues) naming the extension and which versions you want deleted.
+To delete an extension, select your Open VSX profile in the upper right and then 'Settings' and 'Extensions'. The tiles for the extensions you have published have a small red trash can icon in the upper right. Click the trash can and you'll see a list of the versions you have published. Select one or more versions to delete. 
+
+<img width="613" height="259" alt="Screenshot 2025-12-18 at 2 27 50 PM" src="https://github.com/user-attachments/assets/80efa0cd-1447-4a5a-9eb0-2571a6f4650e" />
 
 ##### Deleting Selected Versions
 
@@ -12,9 +14,9 @@ When only a subset of the available versions are deleted, the extension remains 
 
 ##### Deleting All Versions
 
-When all versions of an extension are deleted, the whole extension with associated metadata (e.g. download count, user ratings) is deleted. That means all requests to the extension id, which consists of the combination of namespace and extension name, will fail. There should be good reasons for doing this.
+When all versions of an extension are deleted, the whole extension with associated metadata (e.g. download count, user ratings) is deleted. That means all requests to the extension id, which consists of the combination of namespace and extension name, will fail. 
 
-Extensions can depend on each other in two ways: via `extensionDependencies` and `extensionPack` (see [Extension Manifest](https://code.visualstudio.com/api/references/extension-manifest)). It is not possible to delete all versions of an extension if there are other extensions that depend on it. Those dependent extensions would need to be deleted first.
+Extensions can depend on each other in two ways: via `extensionDependencies` and `extensionPack` (see [Extension Manifest](https://code.visualstudio.com/api/references/extension-manifest)). It is not possible to delete all versions of an extension if there are other extensions that depend on it. Those dependent extensions would first need to be deleted or modified to remove the dependencies. If there are dependencies you do not own on your extensions you wish to delete, first try reaching out to the publisher of the dependent extensions. If that fails, open an issue here. 
 
 #### Deprecating an Extension
 
@@ -26,7 +28,7 @@ Note, the `extensions.json` file of deprecated extensions is processed by a batc
 
 #### Renaming an Extension
 
-Currently, there is no explicit support to rename an extension. You will need to re-publish it under the new name. Reviews and download statistics will not transfer.
+Currently, there is no explicit support to rename an extension. You will need to delete and re-publish it under the new name. Reviews and download statistics will not transfer.
 
 #### Moving an Extension between Namespaces
 
