@@ -2,6 +2,8 @@
 
 #### Deleting an Extension
 
+_**Warning: Deleting an extension version or entire extension is permanent, it cannot be undone. Please take care!**_
+
 The Open VSX service offered at https://open-vsx.org is used by developers around the world to support their daily work. Deleting an extension may break the workflows of other developers. You may want to consider deprecating your extension first for a period of time before deleting it.
 
 To delete an extension, select your Open VSX profile in the upper right and then 'Settings' and 'Extensions'. The tiles for the extensions you have published have a small red trash can icon in the upper right. Click the trash can and you'll see a list of the versions you have published. Select one or more versions to delete. 
