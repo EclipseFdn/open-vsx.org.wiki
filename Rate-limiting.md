@@ -27,7 +27,7 @@ The registry follows the [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)
   "title": "Too Many Requests",
   "status": 429,
   "detail": "A request rate limit has been exceeded for your current usage tier. Open VSX enforces tier-based limits to ensure reliable service. If this is unexpected for your use case, please contact us.",
-  "documentation": "[Link to wiki]",
+  "documentation": "https://github.com/EclipseFdn/open-vsx.org/wiki/rate-limiting",
   "contact": "infrastructure@eclipse-foundation.org"
 }
 ```
