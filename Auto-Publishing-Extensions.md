@@ -28,6 +28,8 @@ Example job snippet:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
 ```
 
+You can also find a [GitHub action](https://docs.github.com/en/actions) that allows publishing to Open VSX at [HaaLeo/publish-vscode-extension](https://github.com/HaaLeo/publish-vscode-extension#readme).
+
 If you are not the author, we suggest you first reach out to the author with an issue in their GitHub repo to request that they publish their extension to [open-vsx.org](https://open-vsx.org/) or add it to the auto-publish list.
 
 #### Request an Extension be Auto-Published
