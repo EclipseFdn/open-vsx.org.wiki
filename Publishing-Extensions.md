@@ -32,7 +32,17 @@ Package your extension using the [vsce](https://www.npmjs.com/package/@vscode/vs
 
 Once you have a `.vsix` file, you use the 'Publish' link in the upper right and then 'Publish Extension' to select or drag and drop the `.vsix` file. 
 
-### 5. See the result
+#### 5. Extension scanning
+
+Your extension is checked automatically during publishing. Checks include:
+
+- **Secret detection** — Scans for leaked API keys, tokens, and passwords. If secrets are found and the check is enforced, publishing is rejected. You can suppress false positives by adding an inline marker comment (e.g., `// secret-detector:ignore`) on the flagged line.
+- **Blocklist check** — Compares file hashes against known-bad files. If a match is found, publishing is rejected.
+- **Namespace similarity** — Prevents typosquatting by detecting names too similar to existing extensions.
+
+If your extension is rejected by a scan, the error message will tell you which check failed and why. Fix the issue and try publishing again.
+
+#### 6. See the result
 
 Immediately after publishing, your extension will appear on your settings in a 'Deactivated' state. In this state it will also not be visible on the main page. 
 
