@@ -1,20 +1,24 @@
 # Rate Limits and Usage Tiers
-To ensure the stability and performance of the Open VSX Registry, API usage is organized into defined tiers. These limits are implemented to protect infrastructure from high-frequency automated traffic and to provide consistent service quality for all users.
 
-## Community Tier
+To ensure the stability and performance of the Open VSX Registry, rate limiting is now in effect. API usage is organized into defined tiers. These limits are implemented to protect infrastructure from high-frequency automated traffic and to provide consistent service quality for all users.
 
-The Community Tier is the standard access level for individual developers and open source contributors.
+## Free Tier
 
-* **Standard Limit**: 75 requests per second.
+The Free Tier is the standard access level for individual developers and typical daily usage.
+
+* **Standard Limit**: < 3 requests per second (RPS)  / <**10,800 Requests Per Hour**
+* **Open Source Software (OSS)**: We are committed to supporting the open-source ecosystem. If you are maintaining an OSS project that requires higher usage limits for build systems or CI/CD pipelines, you can apply for elevated access at [Apply for OSS Access Here](https://managed.open-vsx.org/contact/)
 * **Scope**: This limit applies to standard community requests, including extension searches, metadata retrievals, and downloads via IDEs or CLI tools.
-* **Behavior**: When the limit for your current tier is reached, the API returns an HTTP `429 Too Many Requests` response.
+* **Behavior**: When the limit for your current tier is reached, the API returns an HTTP 429 Too Many Requests response.
 
-## Professional and Platform Tiers
+## Enterprise, Enterprise XL, and Custom Tiers
 
-For organizations, platforms, or users requiring higher throughput (such as high-frequency automated polling or large-scale internal deployments), Open VSX offers professional usage tiers.
+For organizations, platforms, or users requiring higher throughput (such as high-frequency automated polling or large-scale internal deployments), Open VSX offers elevated usage tiers.
 
-* **Elevated Limits**: These tiers provide increased request thresholds beyond the standard community limit.
-* **Subscription**: Professional tiers are accessible via a subscription model.
+* **Free Tier**: < 3 requests per second / <**10,800 Requests Per Hour**
+* **Enterprise Tier**: < 15 requests per second (RPS).
+* **Enterprise XL Tier**: > 50 requests per second (RPS).
+* **Custom Tier**: Tailored limits for unique, high-volume use cases and specialized integrations.
 * **Provisioning**: Access to these tiers is managed through authenticated tokens or specific network configurations.
 
 ## Error Response Structure
@@ -38,6 +42,12 @@ The registry follows the [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)
 * **detail**: A human-readable explanation specific to this occurrence.
 * **documentation**: A link to the relevant technical documentation.
 * **contact**: The official contact for infrastructure and tier-related inquiries.
+
+## Open Source Software (OSS) Access
+
+We are committed to supporting the open-source ecosystem. If you are maintaining an Open Source Software (OSS) project that requires higher usage limits for its build systems or CI/CD pipelines, you can request elevated access.
+
+[Apply for OSS Access Here](https://managed.open-vsx.org/contact/)
 
 ## Troubleshooting
 
