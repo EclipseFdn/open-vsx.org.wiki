@@ -17,7 +17,7 @@ For organizations, platforms, or users requiring higher throughput (such as high
 
 * **Free Tier**: < 3 requests per second / <**10,800 Requests Per Hour**
 * **Enterprise Tier**: < 15 requests per second (RPS).
-* **Enterprise XL Tier**: < 50 requests per second (RPS).
+* **Enterprise XL Tier**: <= 50 requests per second (RPS).
 * **Custom Tier**: Tailored limits for unique, high-volume use cases and specialized integrations.
 * **Provisioning**: Access to these tiers is managed through authenticated tokens or specific network configurations.
 
