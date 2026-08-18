@@ -10,6 +10,9 @@ If the extension is open source or otherwise permits redistribution, you can [re
 
 ### Getting Started
 
+#### Preserving Identity Across Registries
+If you publish your extension on by the VS Code Marketplace and the Open VSX Registry, it is our strong desire to have you use the same identifier between registries. I.e. same extension name and same publisher account/namespace. This prevents confusion among users of the registries.
+
 #### 1. Create an Eclipse account
 
 An eclipse.org account is necessary to sign a Publisher Agreement with the Eclipse Foundation. [Use this form to register](https://accounts.eclipse.org/user/register). It is important to fill in the _GitHub Username_ field and to use exactly the same GitHub account as when you log in to open-vsx.org.
@@ -40,14 +43,16 @@ Your extension is checked automatically during publishing. Checks include:
 - **Blocklist check** — Compares file hashes against known-bad files. If a match is found, publishing is rejected.
 - **Namespace similarity** — Prevents typosquatting by detecting names too similar to existing extensions.
 
-If your extension is rejected by a scan, the error message will tell you which check failed and why. Fix the issue and try publishing again.
+If one or more of the scans suspect malware you will either receive a rejection message with the reason or your extension will be quarantined and remain in an "under review" state unless it is reviewed by an admin. If you disagree with this assessment, create an issue in [EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues).
 
 #### 6. See the result
 
-Immediately after publishing, your extension will appear on your settings in a 'Deactivated' state. In this state it will also not be visible on the main page. 
+Immediately after publishing, your extension will appear on your settings in a 'Deactivated' state. In this state it will also not be visible on the main page. This is because processing of extensions is done asynchronously. Once processing of your extension completes and assuming no errors, it will show as active. Normally this takes 5 ot 10 seconds. It can take longer if your extension is large, has a lot of files, and/or the server is busy. 
 
-This is because processing of extensions is done asynchronously. Once processing of your extension completes and assuming no errors, it will show as active. Normally this takes 5 ot 10 seconds. It can take longer if your extension is large, has a lot of files, and/or the server is busy. 
+When your extension becomes visible on the main page, you will see that it has a warning label on it, "That user account is not a verified publisher of the namespace". This is because you are not the owner of the namespace you published under.
 
+#### 7. Namespace Creation and Ownership
+Using this publish link will cause a namespace matching your GitHub ID to be created when the extension is published. You will be granted "contributor" authority to the namespace. In order to remove the warning label from your extension on the main page, you need to be granted "owner" authority to your namespace. See [Managing Namespaces](./Managing-Namespaces) for how to request ownerrship of your namespace.
 
 ### Publishing with the `ovsx` Command
 
@@ -71,6 +76,7 @@ Run the following command, replacing `<name>` with the value of your extension's
 ```
 npx ovsx create-namespace <name> -p <token>
 ```
+If you are unable to create the namespace, it is likely because it already exists. You will not be able to use this namespace. 
 
 Creating a namespace does _not_ automatically assign you as verified owner. If you want the published extensions to be marked as _verified_, you can [claim ownership of the namespace](./Managing-Namespaces).
 
