@@ -11,7 +11,9 @@ If the extension is open source or otherwise permits redistribution, you can [re
 ### Getting Started
 
 #### Preserving Identity Across Registries
-If you publish your extension on by the VS Code Marketplace and the Open VSX Registry, it is our strong desire to have you use the same identifier between registries. I.e. same extension name and same publisher account/namespace. This prevents confusion among users of the registries.
+If you publish your extension on both the VS Code Marketplace and the Open VSX Registry, it is our strong desire to have you use the same identifier between registries. I.e. same extension name and same publisher account/namespace. This prevents confusion among users of the registries.
+
+Further, in an effort to prevent extension squatting, if an extension exists on the VS Code Marketplace, you must own the the Open VSX namespace ('owner' rights vs 'contributor' rights) that corresponds to the same VS Code Marketplace account before you can publish the extension on Open VSX.
 
 #### 1. Create an Eclipse account
 
@@ -42,8 +44,11 @@ Your extension is checked automatically during publishing. Checks include:
 - **Secret detection** — Scans for leaked API keys, tokens, and passwords. If secrets are found and the check is enforced, publishing is rejected. You can suppress false positives by adding an inline marker comment (e.g., `// secret-detector:ignore`) on the flagged line.
 - **Blocklist check** — Compares file hashes against known-bad files. If a match is found, publishing is rejected.
 - **Namespace similarity** — Prevents typosquatting by detecting names too similar to existing extensions.
+- **Match with VS Code Marketplace Extension** - Checks to see if your namespace.extension matches a VS Code Marketplace publisher.extension.
 
 If one or more of the scans suspect malware you will either receive a rejection message with the reason or your extension will be quarantined and remain in an "under review" state unless it is reviewed by an admin. If you disagree with this assessment, create an issue in [EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues).
+
+Or, if the scanning detects your extension (namespace.extension) matches a VS Code Marketplace extension (publisher.extension) and you do not have 'owner' rights to the namespace, your extension will remain an "under review" state. If this happens, create an issue in [EclipseFdn/open-vsx.org](https://github.com/EclipseFdn/open-vsx.org/issues).
 
 #### 6. See the result
 
@@ -83,6 +88,8 @@ Creating a namespace does _not_ automatically assign you as verified owner. If y
 #### 3. Package and upload
 
 The publishing process involves the two steps package and upload. Both can be done with the same [`ovsx`](https://www.npmjs.com/package/ovsx) CLI tool that is used to create a namespace.
+
+Note, the same publishing restriction exists using the `ovx` command, to wit if an extension (namespace.extension) also exists on the VS Code Marketplace (publisher.extension), you must have 'owner' rights to the Open VSX namespace in order to publish.
 
 If you have an already packaged `.vsix` file, you can publish it by simply running the following command, replacing `<file>` with the path to your extension package and replacing `<token>` with the previously generated access token value.
 ```
