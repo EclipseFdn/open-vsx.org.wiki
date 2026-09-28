@@ -10,9 +10,9 @@ Your requested namespace must be sufficiently different from all other namespace
 
 To start the claim process, if you have not already done so, you need to create the namespace and publish an extension to it. If the namespace matches your GitHub ID, you can publish directly from https://open-vsx.org/user-settings/extensions and the namespace will be created during the publication process. If the namespace does not match your GitHub ID, create the namespace using the Open VSX API (https://open-vsx.org/swagger-ui/index.html#/registry-api/createNamespace_1) and then publish your extension. See [Publishing Extensions](Publishing-Extensions).
 
-If you are unable to create the namespace because it already exists, you cannot claim ownership because someone else has already begun the claim process. 
+If you are unable to create the namespace because it already exists, unless you own the corresponding VS Code Marketplace publisher account, you cannot claim ownership because someone else has already begun the claim process. If you do own the corresponding VS Code Marketplace account, submit an issue to request ownership.
 
-Next, to request ownership of the namespace, create an issue in https://github.com/EclipseFdn/open-vsx.org/issues using the namespace issue template. This template will guide you through what's required.
+To request ownership of a namespace, create an issue in https://github.com/EclipseFdn/open-vsx.org/issues using the namespace issue template. This template will guide you through what's required.
 
 #### Namespaces that are not VS Code Marketplace Publisher Accounts
 
@@ -28,6 +28,8 @@ If the namespace you are requesting is also a VS Code Marketplace publisher acco
 - If you have published an extension on the VS Code Marketplace with a public GitHub repo specified and the repo org does not match your GitHub ID, provide the URL of a commit in the extension repo by your GitHub ID.
 - If you own a domain name that matches your request extension, define a TXT record on your DNS with the URL of the namespace request GitHub issue.
 - If all else fails, you can grant temporary reader access to your VS Code Marketplace account to an Open VSX admin. Once namespace ownership is confirmed, be sure to remove this reader access.
+
+To publish an extension that already exists on the VS Code Marketplace, you must first have ownership of the corresponding Open VSX namespace.
 
 ### Managing Namespace Members
 
